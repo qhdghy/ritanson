@@ -1,0 +1,18 @@
+{
+  "SSL_ENABLED": "false",
+  "PORT": "8080",
+  "DB_HOST": "10.2.105.38",
+  "DB_PORT": "3306",
+  "DB_NAME": "ritanson",
+  "DB_USER": "root",
+  "DB_PASSWORD": "Ghy@0031",
+  "WX_APPID": "wx1a67212debdc231c",
+  "WX_SECRET": "e63e6b32414ea5d3da4d26a3bf8a04c3",
+  "JWT_SECRET": "FVBuxHTIYR0p23shHXASpHKIN9da3a4f5y46BOIg73tliDb0WFa1Toj7k3QxDTOY",
+  "LOG_LEVEL": "INFO",
+  "COIN_EXCHANGE_RATE": "1",
+  "DRAW_PRICE_SINGLE": "1",
+  "DRAW_PRICE_FIVE": "5",
+  "ADMIN_API_KEY":"111111"
+}
+

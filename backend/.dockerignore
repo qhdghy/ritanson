@@ -1,0 +1,17 @@
+# Docker构建时忽略的文件
+target/
+!target/ritanson-backend-1.0.0.jar
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/
+mvnw
+mvnw.cmd
+*.log
+.idea/
+.vscode/
+*.iml
+.DS_Store
+logs/
+*.gz
+cert/
+!cert/openssl.cnf
+

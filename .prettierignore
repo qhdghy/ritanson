@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# build outputs
+**/dist/
+**/build/
+**/out/
+backend/target/
+
+# logs
+logs/
+*.log
+
+# generated files
+*.min.js
+*.min.css
+
+# images and binaries
+**/*.png
+**/*.jpg
+**/*.jpeg
+**/*.gif
+**/*.webp
+**/*.ico
+
+# certificates and uploads
+cert/
+uploads/

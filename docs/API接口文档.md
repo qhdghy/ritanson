@@ -257,9 +257,9 @@ status: 状态 (1=进行中, 2=已结束)
     }
   ],
   "draw_prices": {
-    "single": 10,
-    "five": 45,
-    "ten": 85
+    "single": 1,
+    "five": 5,
+    "ten": 10
   }
 }
 ```
@@ -651,11 +651,11 @@ file: 图片文件（multipart/form-data）
 **响应数据**:
 ```json
 {
-  "exchange_rate": 10,
+  "exchange_rate": 1,
   "draw_prices": {
-    "single": 10,
-    "five": 45,
-    "ten": 85
+    "single": 1,
+    "five": 5,
+    "ten": 10
   }
 }
 ```

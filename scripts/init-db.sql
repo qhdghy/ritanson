@@ -43,9 +43,9 @@ DROP TABLE IF EXISTS `wallet`;
 CREATE TABLE `wallet` (
   `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '钱包ID',
   `user_id` BIGINT UNSIGNED NOT NULL COMMENT '用户ID',
-  `balance_coin` BIGINT UNSIGNED NOT NULL DEFAULT 0 COMMENT '妖气币余额（单位：分，即实际数量*10）',
-  `total_recharge` BIGINT UNSIGNED NOT NULL DEFAULT 0 COMMENT '累计充值（单位：分）',
-  `total_consumption` BIGINT UNSIGNED NOT NULL DEFAULT 0 COMMENT '累计消费（单位：分）',
+  `balance_coin` BIGINT UNSIGNED NOT NULL DEFAULT 0 COMMENT '妖气币余额（单位：币）',
+  `total_recharge` BIGINT UNSIGNED NOT NULL DEFAULT 0 COMMENT '累计充值（单位：分，人民币）',
+  `total_consumption` BIGINT UNSIGNED NOT NULL DEFAULT 0 COMMENT '累计消费（单位：币）',
   `points` BIGINT UNSIGNED NOT NULL DEFAULT 0 COMMENT '积分',
   `version` INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '乐观锁版本号',
   `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
@@ -62,7 +62,7 @@ CREATE TABLE `recharge_order` (
   `order_no` VARCHAR(64) NOT NULL COMMENT '订单号',
   `user_id` BIGINT UNSIGNED NOT NULL COMMENT '用户ID',
   `amount` BIGINT UNSIGNED NOT NULL COMMENT '充值金额（单位：分）',
-  `coins` BIGINT UNSIGNED NOT NULL COMMENT '获得妖气币数量（单位：分）',
+  `coins` BIGINT UNSIGNED NOT NULL COMMENT '获得妖气币数量（单位：币）',
   `pay_type` VARCHAR(20) NOT NULL DEFAULT 'wxpay' COMMENT '支付方式',
   `transaction_id` VARCHAR(100) DEFAULT NULL COMMENT '第三方交易号',
   `status` TINYINT NOT NULL DEFAULT 0 COMMENT '状态: 0=待支付, 1=支付成功, 2=支付失败, 3=已取消',
@@ -204,7 +204,7 @@ CREATE TABLE `draw_order` (
   `pool_id` BIGINT UNSIGNED NOT NULL COMMENT '奖池ID',
   `draw_type` VARCHAR(20) NOT NULL COMMENT '抽奖类型: fanfare, infinite, wish',
   `draw_count` INT UNSIGNED NOT NULL COMMENT '抽奖次数',
-  `amount_coin` BIGINT UNSIGNED NOT NULL COMMENT '消耗妖气币（单位：分）',
+  `amount_coin` BIGINT UNSIGNED NOT NULL COMMENT '消耗妖气币（单位：币）',
   `status` TINYINT NOT NULL DEFAULT 1 COMMENT '状态: 1=成功, 2=失败, 3=部分成功',
   `fail_reason` VARCHAR(500) DEFAULT NULL COMMENT '失败原因',
   `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
@@ -470,6 +470,18 @@ INSERT INTO `prize_type` (`name`, `code`, `display_style`, `sort_order`) VALUES
 ('枪皮', 'gun_skin', NULL, 2),
 ('刀皮', 'knife_skin', NULL, 3),
 ('其他', 'other', NULL, 99);
+
+-- 插入公告示例数据
+INSERT INTO `banner` (`title`, `image_url`, `link_type`, `link_url`, `click_action`, `sort_order`, `status`)
+VALUES
+('开服公告', 'https://example.com/banner1.jpg', 'url', 'https://example.com', 'jump_url', 1, 1),
+('版本更新', 'https://example.com/banner2.jpg', 'none', NULL, 'show_image', 2, 1);
+
+-- 插入奖池示例数据
+INSERT INTO `pool` (`title`, `description`, `type`, `cover_image`, `start_time`, `end_time`, `status`, `sort_order`)
+VALUES
+('一番赏·新手入门', '新手福利奖池', 'fanfare', 'https://example.com/cover1.jpg', NOW(), NULL, 1, 1),
+('无限赏·常驻池', '常驻抽奖池', 'infinite', 'https://example.com/cover2.jpg', NOW(), NULL, 1, 1);
 
 -- 创建测试用户的钱包（示例，实际应该通过用户注册流程自动创建）
 -- 注意：需要先有用户才能创建钱包

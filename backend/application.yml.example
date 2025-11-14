@@ -1,0 +1,153 @@
+# ==========================================
+# 三角洲抽奖小程序 - Spring Boot 配置示例
+# ==========================================
+# 复制本文件为 application.yml 并填写实际配置
+# 或使用 application-dev.yml, application-prod.yml 分别配置不同环境
+
+spring:
+  application:
+    name: ritanson-lottery-backend
+  
+  # ==========================================
+  # 数据库配置
+  # ==========================================
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:ritanson}?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:your_password}
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 300000
+      max-lifetime: 600000
+      connection-timeout: 30000
+
+  # ==========================================
+  # Redis 配置
+  # ==========================================
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: 0
+      timeout: 3000
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+
+  # ==========================================
+  # JPA/MyBatis 配置
+  # ==========================================
+  jpa:
+    hibernate:
+      ddl-auto: none  # 生产环境设为 none，使用 Flyway 或手动管理
+    show-sql: ${DEBUG:false}
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+  # ==========================================
+  # Jackson 配置
+  # ==========================================
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+    default-property-inclusion: non_null
+
+# ==========================================
+# 应用配置
+# ==========================================
+server:
+  port: ${PORT:8080}
+  servlet:
+    context-path: /api
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+# ==========================================
+# 微信小程序配置
+# ==========================================
+wechat:
+  miniprogram:
+    appid: ${WX_APPID:your_appid}
+    secret: ${WX_SECRET:your_secret}
+
+  # ==========================================
+  # 微信支付配置
+  # ==========================================
+  pay:
+    appid: ${WX_PAY_APPID:your_pay_appid}
+    mchid: ${WX_PAY_MCHID:your_mchid}
+    key: ${WX_PAY_KEY:your_pay_key}
+    cert-path: ${WX_PAY_CERT_PATH:cert/apiclient_cert.pem}
+    key-path: ${WX_PAY_KEY_PATH:cert/apiclient_key.pem}
+    notify-url: ${WX_PAY_NOTIFY_URL:https://your-domain.com/api/payment/notify}
+
+# ==========================================
+# JWT 配置
+# ==========================================
+jwt:
+  secret: ${JWT_SECRET:your_jwt_secret_key_change_this_in_production}
+  expiration: ${JWT_EXPIRES_IN:604800}  # 7天（秒）
+
+# ==========================================
+# 虚拟币配置
+# ==========================================
+currency:
+  name: 妖气币
+  exchange-rate: ${COIN_EXCHANGE_RATE:1}  # 1元 = 1妖气币
+  
+# ==========================================
+# 抽奖配置
+# ==========================================
+lottery:
+  prices:
+    single: ${DRAW_PRICE_SINGLE:1}     # 单抽价格（妖气币）
+    five: ${DRAW_PRICE_FIVE:5}         # 5连抽价格（妖气币）
+    ten: ${DRAW_PRICE_TEN:10}          # 10连抽价格（妖气币）
+
+# ==========================================
+# 日志配置
+# ==========================================
+logging:
+  level:
+    root: ${LOG_LEVEL:INFO}
+    com.ritanson: ${LOG_LEVEL:DEBUG}
+  file:
+    name: ${LOG_PATH:logs/application.log}
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# ==========================================
+# MyBatis 配置（如果使用 MyBatis）
+# ==========================================
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.ritanson.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# ==========================================
+# 文件上传配置
+# ==========================================
+file:
+  upload:
+    path: ${UPLOAD_PATH:uploads}
+    max-size: ${MAX_FILE_SIZE:5242880}  # 5MB
+
+# ==========================================
+# 管理后台配置
+# ==========================================
+admin:
+  username: ${ADMIN_USERNAME:admin}
+  password: ${ADMIN_PASSWORD:change_this_in_production}
+

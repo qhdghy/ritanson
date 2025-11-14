@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管理端 · 三角洲抽奖</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>管理端</h1>
+
+    <section class="tabs">
+      <button class="tab active" data-tab="prizes">奖品管理</button>
+      <button class="tab" data-tab="pools">奖池管理</button>
+      <button class="tab" data-tab="welfare">福利活动</button>
+      <button class="tab" data-tab="mall">福利商城</button>
+      <button class="tab" data-tab="images">图片管理</button>
+      <button class="tab" data-tab="wallet">钱包流水</button>
+      <button class="tab" data-tab="audits">审计日志</button>
+      <button class="tab" data-tab="settings">系统设置</button>
+    </section>
+
+    <section id="tab-prizes" class="panel active">
+      <div class="row">
+        <button id="btnLoadPrizes">刷新列表</button>
+        <button id="btnCreatePrize">新建</button>
+        <button id="btnBatchDelPrizes" class="danger">批量删除</button>
+        <button id="btnExportPrizes">导出CSV</button>
+        <button id="btnImportPrizes">导入CSV</button>
+        <button id="btnExportPrizesTemplate" class="secondary">下载模板</button>
+      </div>
+      <div class="row">
+        <input id="qPrize" placeholder="搜索名称" style="max-width:260px" />
+      </div>
+      <table id="tblPrizes">
+        <thead><tr><th><input type="checkbox" id="chkAllPrizes"/></th><th>奖品ID</th><th>名称</th><th>稀有度</th><th>图标</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="row">
+        <button id="prizePrev">上一页</button>
+        <span id="prizePageInfo" class="muted"></span>
+        <button id="prizeNext">下一页</button>
+      </div>
+    </section>
+
+    <section id="tab-pools" class="panel">
+      <div class="row">
+        <button id="btnLoadPools">刷新列表</button>
+        <button id="btnCreatePool">新建奖池</button>
+        <button id="btnBatchDelPools" class="danger">批量删除</button>
+        <button id="btnExportFixed">导出固定库存</button>
+        <button id="btnImportFixed">导入固定库存</button>
+        <button id="btnExportFixedTemplate" class="secondary">下载固定模板</button>
+        <button id="btnExportProb">导出概率</button>
+        <button id="btnImportProb">导入概率</button>
+        <button id="btnExportProbTemplate" class="secondary">下载概率模板</button>
+      </div>
+      <div class="row">
+        <input id="qPool" placeholder="搜索标题" style="max-width:260px" />
+        <select id="qPoolType"><option value="">类型</option><option value="fanfare">一番赏</option><option value="infinite">无限赏</option><option value="wish">心愿池</option></select>
+        <select id="qPoolStatus"><option value="">状态</option><option value="1">进行中</option><option value="2">已结束</option><option value="3">已关闭</option></select>
+      </div>
+      <table id="tblPools">
+        <thead><tr><th><input type="checkbox" id="chkAllPools"/></th><th>奖池ID</th><th>标题</th><th>类型</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="row">
+        <button id="poolPrev">上一页</button>
+        <span id="poolPageInfo" class="muted"></span>
+        <button id="poolNext">下一页</button>
+      </div>
+    </section>
+
+         <section id="tab-wallet" class="panel">
+           <div class="row">
+             <input id="wlUserId" placeholder="用户ID" style="max-width:160px" />
+             <input id="wlOrderNo" placeholder="业务单号" style="max-width:200px" />
+             <select id="wlType"><option value="">类型</option><option value="draw">抽奖扣费</option><option value="refund">退款</option><option value="recharge">充值</option></select>
+             <select id="wlStatus"><option value="">状态</option><option value="0">待确认</option><option value="1">已确认</option><option value="2">已回滚</option></select>
+             <button id="btnLoadLedgers">刷新</button>
+             <button id="btnExportLedgers">导出CSV</button>
+           </div>
+           <table id="tblLedgers">
+             <thead><tr><th>流水ID</th><th>用户ID</th><th>变动金额</th><th>类型</th><th>状态</th><th>业务单号</th><th>创建时间</th><th>操作</th></tr></thead>
+             <tbody></tbody>
+           </table>
+           <div class="row">
+             <button id="wlPrev">上一页</button>
+             <span id="wlPageInfo" class="muted"></span>
+             <button id="wlNext">下一页</button>
+           </div>
+         </section>
+
+         <section id="tab-audits" class="panel">
+           <div class="row">
+             <input id="auUserId" placeholder="用户ID" style="max-width:160px" />
+             <input id="auEntity" placeholder="实体类型" style="max-width:160px" />
+             <input id="auEntityId" placeholder="实体ID" style="max-width:160px" />
+             <input id="auAction" placeholder="动作" style="max-width:160px" />
+             <button id="btnLoadAudits">刷新</button>
+             <button id="btnExportAudits">导出CSV</button>
+           </div>
+           <div class="row">
+             <input id="auFrom" placeholder="开始时间 YYYY-MM-DDTHH:mm:ss" style="max-width:230px" />
+             <input id="auTo" placeholder="结束时间 YYYY-MM-DDTHH:mm:ss" style="max-width:230px" />
+           </div>
+           <table id="tblAudits">
+             <thead><tr><th>日志ID</th><th>用户ID</th><th>动作</th><th>实体</th><th>实体ID</th><th>创建时间</th></tr></thead>
+             <tbody></tbody>
+           </table>
+           <div class="row">
+             <button id="auPrev">上一页</button>
+             <span id="auPageInfo" class="muted"></span>
+             <button id="auNext">下一页</button>
+           </div>
+         </section>
+
+    <!-- 系统设置面板 -->
+    <section id="tab-settings" class="panel">
+      <div class="card">
+        <h2 style="margin-top: 0;">连接设置</h2>
+        <div class="row">
+          <label>后端地址</label>
+          <input id="baseUrl" value="" placeholder="默认同源，例如空=相对 /api" />
+        </div>
+        <div class="row">
+          <label>X-Admin-Token</label>
+          <input id="adminToken" placeholder="管理员令牌" />
+        </div>
+        <div class="row">
+          <button id="saveCfg">保存</button>
+          <button id="themeToggle" class="secondary">切换主题</button>
+          <span id="cfgMsg" class="muted"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 福利活动管理面板 -->
+    <section id="tab-welfare" class="panel">
+      <div class="row">
+        <button id="btnLoadWelfareActivities">刷新列表</button>
+        <button id="btnCreateWelfareActivity">新建活动</button>
+        <button id="btnBatchDelWelfareActivities" class="danger">批量删除</button>
+      </div>
+      <div class="row">
+        <input id="qWelfareActivity" placeholder="搜索标题" style="max-width:260px" />
+        <select id="qWelfareType"><option value="">类型</option><option value="recharge">充值福利</option><option value="invite">邀请福利</option></select>
+        <select id="qWelfareStatus"><option value="">状态</option><option value="1">进行中</option><option value="0">已结束</option><option value="2">已关闭</option></select>
+      </div>
+      <table id="tblWelfareActivities">
+        <thead><tr><th><input type="checkbox" id="chkAllWelfareActivities"/></th><th>活动ID</th><th>标题</th><th>类型</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="row">
+        <button id="welfareActivityPrev">上一页</button>
+        <span id="welfareActivityPageInfo" class="muted"></span>
+        <button id="welfareActivityNext">下一页</button>
+      </div>
+    </section>
+
+    <!-- 福利商城管理面板 -->
+    <section id="tab-mall" class="panel">
+      <div class="row">
+        <button id="btnLoadMallItems">刷新列表</button>
+        <button id="btnCreateMallItem">新建商品</button>
+        <button id="btnBatchDelMallItems" class="danger">批量删除</button>
+      </div>
+      <div class="row">
+        <input id="qMallItem" placeholder="搜索名称" style="max-width:260px" />
+        <select id="qMallStatus"><option value="">状态</option><option value="1">上架</option><option value="0">下架</option></select>
+      </div>
+      <table id="tblMallItems">
+        <thead><tr><th><input type="checkbox" id="chkAllMallItems"/></th><th>商品ID</th><th>名称</th><th>价格（妖气币）</th><th>价格（积分）</th><th>库存</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="row">
+        <button id="mallItemPrev">上一页</button>
+        <span id="mallItemPageInfo" class="muted"></span>
+        <button id="mallItemNext">下一页</button>
+      </div>
+    </section>
+
+    <!-- 图片管理面板 -->
+    <section id="tab-images" class="panel">
+      <div class="row">
+        <select id="imgCategory">
+          <option value="carousel">轮播区</option>
+          <option value="welfare">福利中心</option>
+          <option value="rank">排行榜</option>
+          <option value="fanfare">一番赏</option>
+          <option value="nav_background">导航栏背景</option>
+          <option value="nav_home_1">导航-首页1</option>
+          <option value="nav_home_2">导航-首页2</option>
+          <option value="nav_fanfare_1">导航一番赏1</option>
+          <option value="nav_fanfare_2">导航一番赏2</option>
+          <option value="nav_infinite_1">导航一无限赏1</option>
+          <option value="nav_infinite_2">导航一无限赏2</option>
+          <option value="nav_mine_1">导航一我的1</option>
+          <option value="nav_mine_2">导航一我的2</option>
+        </select>
+        <span id="categoryLabel" class="muted" style="margin-left: 10px;"></span>
+        <button id="btnLoadImages">刷新列表</button>
+        <button id="btnUploadImage">上传图片</button>
+        <button id="btnBatchUpload">批量上传</button>
+        <button id="btnBatchSelect" style="display: none;">批量选中</button>
+        <button id="btnBatchUnselect" style="display: none;">批量取消</button>
+        <button id="btnPreviewHome">预览首页</button>
+      </div>
+      
+      <!-- 图片要求提示区域 -->
+      <div id="imageRequirements" style="margin: 10px 0; padding: 16px; background: #e7f3ff; border: 1px solid #2196F3; border-left: 4px solid #2196F3; border-radius: 6px; display: none; position: relative; z-index: 1;">
+        <div style="font-weight: bold; margin-bottom: 12px; color: #1976D2; font-size: 15px;">📋 图片要求</div>
+        <div id="requirementsContent" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; font-size: 14px; color: #333;">
+          <!-- 要求内容将动态生成 -->
+        </div>
+      </div>
+      
+      <!-- 图片上传区域 -->
+      <div id="uploadArea" style="border: 2px dashed #ccc; padding: 20px; margin: 10px 0; text-align: center; display: none; border-radius: 8px; background: #f9f9f9;">
+        <div style="margin-bottom: 15px;">
+          <span style="font-size: 14px; color: #666;">已选择 <strong id="uploadCount">0</strong> 张图片</span>
+        </div>
+        <input type="file" id="fileInput" multiple accept="image/*" style="display: none;" />
+        <div id="uploadPreview" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 10px;"></div>
+        <div style="margin-top: 15px;">
+          <button id="btnConfirmUpload" style="display: none; padding: 8px 20px; margin-right: 10px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;">确认上传</button>
+          <button id="btnCancelUpload" style="display: none; padding: 8px 20px; background: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer;">取消</button>
+        </div>
+      </div>
+
+      <!-- 图片列表 -->
+      <div id="imageListLoading" style="text-align: center; padding: 40px; color: #999; display: none;">加载中...</div>
+      <div id="imageList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; margin-top: 20px;">
+        <!-- 图片项将动态生成 -->
+      </div>
+    </section>
+  </div>
+
+  <!-- 首页预览模态框 -->
+  <div id="homePreviewMask" class="modal-mask" style="display:none; z-index: 2000;">
+    <div class="modal" style="max-width: 90vw; max-height: 90vh; overflow: auto;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <h2>首页预览</h2>
+        <button id="closeHomePreview" style="background: #dc3545;">关闭</button>
+      </div>
+      <div id="homePreviewContent" style="background: #0a0000; min-height: 600px; padding: 20px;">
+        <!-- 预览内容将通过iframe加载 -->
+        <iframe id="homePreviewFrame" src="" style="width: 100%; height: 800px; border: none;"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+  <!-- 通用表单模态框 -->
+  <div id="modalMask" class="modal-mask" style="display:none">
+    <div class="modal">
+      <div class="modal-header">
+        <span id="modalTitle">编辑</span>
+        <button id="modalClose">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="modalForm"></form>
+      </div>
+      <div class="modal-footer">
+        <button id="modalCancel">取消</button>
+        <button id="modalSubmit">保存</button>
+      </div>
+    </div>
+  </div>
+  <!-- 全局加载与提示 -->
+  <div id="loadingMask" class="loading-mask" style="display:none"><div class="spinner"></div></div>
+  <div id="toast" class="toast" style="display:none"></div>
+         <!-- 导入预览模态框 -->
+         <div id="importPreviewMask" class="modal-mask" style="display:none; z-index:1400">
+           <div class="modal" style="max-width:900px;">
+             <div class="modal-header">
+               <span id="importPreviewTitle">导入预览</span>
+               <button id="importPreviewClose">×</button>
+             </div>
+             <div class="modal-body">
+               <div class="row"><button id="importOnlyValid">仅导入无错误行</button><span class="muted" id="importPreviewSummary"></span></div>
+               <table id="tblImportPreview" style="width:100%;margin-top:12px;">
+                 <thead><tr><th>行号</th><th>数据</th><th>错误</th></tr></thead>
+                 <tbody></tbody>
+               </table>
+             </div>
+           </div>
+         </div>
+         <!-- 审计详情模态框 -->
+         <div id="auditDetailMask" class="modal-mask" style="display:none; z-index:1400">
+           <div class="modal" style="max-width:900px;">
+             <div class="modal-header">
+               <span id="auditDetailTitle">审计详情</span>
+               <button id="auditDetailClose">×</button>
+             </div>
+             <div class="modal-body">
+               <div class="row"><strong>基本信息</strong></div>
+               <div class="row"><span id="auditMeta"></span></div>
+               <div class="row"><strong>差异</strong></div>
+               <pre id="auditDiff" style="white-space:pre-wrap;max-height:220px;overflow:auto;border:1px solid #e5e7eb;padding:8px;border-radius:6px;background:#f9fafb"></pre>
+               <div class="row"><strong>Before</strong></div>
+               <pre id="auditBefore" style="white-space:pre-wrap;max-height:220px;overflow:auto;border:1px solid #e5e7eb;padding:8px;border-radius:6px;background:#fff"></pre>
+               <div class="row"><strong>After</strong></div>
+               <pre id="auditAfter" style="white-space:pre-wrap;max-height:220px;overflow:auto;border:1px solid #e5e7eb;padding:8px;border-radius:6px;background:#fff"></pre>
+             </div>
+           </div>
+         </div>
+  <!-- 固定库存列表模态框 -->
+  <div id="fixedListMask" class="modal-mask" style="display:none; z-index:1100">
+    <div class="modal" style="max-width:900px;">
+      <div class="modal-header">
+        <span id="fixedListTitle">固定库存管理</span>
+        <button id="fixedListClose">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <button id="fixedListAdd">新增</button>
+          <button id="fixedListBatchDel" class="danger">批量删除</button>
+          <button id="fixedListRefresh">刷新</button>
+          <button id="fixedListExport">导出CSV</button>
+          <button id="fixedListImport">导入CSV</button>
+        </div>
+        <table id="tblFixedList" style="width:100%;margin-top:12px;">
+          <thead><tr><th><input type="checkbox" id="chkAllFixed"/></th><th>固定ID</th><th>奖品ID</th><th>等级</th><th>总库存</th><th>剩余库存</th><th>操作</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="row">
+          <button id="fixedPrev">上一页</button>
+          <span id="fixedPageInfo" class="muted"></span>
+          <button id="fixedNext">下一页</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- 概率配置列表模态框 -->
+  <div id="probListMask" class="modal-mask" style="display:none; z-index:1100">
+    <div class="modal" style="max-width:900px;">
+      <div class="modal-header">
+        <span id="probListTitle">概率配置管理</span>
+        <button id="probListClose">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <button id="probListAdd">新增</button>
+          <button id="probListBatchDel" class="danger">批量删除</button>
+          <button id="probListRefresh">刷新</button>
+          <button id="probListExport">导出CSV</button>
+          <button id="probListImport">导入CSV</button>
+        </div>
+        <table id="tblProbList" style="width:100%;margin-top:12px;">
+          <thead><tr><th><input type="checkbox" id="chkAllProb"/></th><th>项ID</th><th>奖品ID</th><th>权重</th><th>稀有度</th><th>操作</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="row">
+          <button id="probPrev">上一页</button>
+          <span id="probPageInfo" class="muted"></span>
+          <button id="probNext">下一页</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // 所有事件绑定已移至 app.js 的 DOMContentLoaded 中统一管理
+  </script>
+</body>
+<style>
+/* 防止在编辑器中样式闪烁，这一段只作为兜底，实际样式在 styles.css */
+.container{max-width:980px;margin:24px auto;padding:0 12px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:12px;margin-bottom:12px}
+.row{display:flex;gap:8px;align-items:center;margin:8px 0}
+label{width:120px;color:#374151}
+input{flex:1;padding:6px 8px;border:1px solid #e5e7eb;border-radius:6px}
+button{padding:6px 10px;border:1px solid #1f2937;background:#111827;color:#fff;border-radius:6px;cursor:pointer}
+.muted{color:#6b7280;margin-left:8px}
+.tabs{
+  display:flex;
+  gap:0;
+  margin:12px 0;
+  border-bottom:2px solid #e5e7eb;
+  background:#fff;
+  border-radius:8px 8px 0 0;
+  padding:0;
+}
+.tab{
+  background:#f3f4f6;
+  color:#6b7280;
+  border:none;
+  border-bottom:2px solid transparent;
+  border-radius:6px 6px 0 0;
+  padding:10px 20px;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:500;
+  transition:all 0.2s ease;
+  position:relative;
+  bottom:-2px;
+  margin-right:4px;
+}
+.tab:hover{
+  background:#f9fafb;
+  color:#111827;
+}
+.tab.active{
+  background:#fff;
+  color:#111827;
+  border-bottom-color:#111827;
+  border-bottom-width:3px;
+  font-weight:600;
+}
+.panel{
+  display:none;
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-top:none;
+  border-radius:0 0 8px 8px;
+  padding:16px;
+  margin-top:0;
+}
+.panel.active{
+  display:block;
+}
+table{width:100%;border-collapse:collapse}
+th,td{border-bottom:1px solid #e5e7eb;padding:8px;text-align:left}
+.modal-mask{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;z-index:1400}
+.modal{width:640px;max-width:92vw;background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e5e7eb}
+.modal-header{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid #e5e7eb}
+.modal-header button{background:transparent;color:#111827;border:none;font-size:20px}
+.modal-body{padding:12px}
+.modal-footer{display:flex;gap:8px;justify-content:flex-end;padding:10px 12px;border-top:1px solid #e5e7eb}
+.form-row{display:flex;gap:8px;align-items:center;margin:8px 0}
+.form-row label{width:120px}
+.form-row input,.form-row select{flex:1;padding:6px 8px;border:1px solid #e5e7eb;border-radius:6px}
+       .form-row input.error,.form-row select.error{border-color:#ef4444;background:#fef2f2}
+       button[disabled]{opacity:.6;cursor:not-allowed}
+</style>
+</html>
+
+

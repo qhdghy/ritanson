@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页预览</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background: linear-gradient(180deg, #1a0000 0%, #0a0000 50%, #050000 100%);
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      padding: 20px;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 750px;
+      margin: 0 auto;
+    }
+    
+    .top-section {
+      display: flex;
+      height: 450px;
+      position: relative;
+      background: linear-gradient(180deg, rgba(220, 20, 60, 0.3) 0%, rgba(139, 0, 0, 0.2) 100%);
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+    }
+    
+    .character-area {
+      flex: 0 0 50%;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    
+    .character-image {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    
+    .character-text {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      font-size: 28px;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+      font-weight: bold;
+    }
+    
+    .notice-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+    
+    .notice-icons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    
+    .icon-btn {
+      width: 48px;
+      height: 48px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    
+    .notice-title {
+      font-size: 48px;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+      margin-bottom: 24px;
+    }
+    
+    .notice-content {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .notice-item {
+      font-size: 24px;
+      color: #fff;
+      line-height: 1.6;
+      text-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+    }
+    
+    .function-section {
+      padding: 20px;
+      background: rgba(139, 0, 0, 0.2);
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    
+    .function-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    
+    .function-block {
+      position: relative;
+      height: 200px;
+      background: rgba(220, 20, 60, 0.2);
+      border: 2px solid rgba(255, 69, 0, 0.6);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(220, 20, 60, 0.4);
+    }
+    
+    .function-label {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      font-size: 28px;
+      color: #fff;
+      font-weight: bold;
+      text-shadow: 0 0 8px rgba(255, 0, 0, 0.8);
+    }
+    
+    .function-icon {
+      width: 120px;
+      height: 120px;
+      margin-top: 40px;
+      object-fit: contain;
+    }
+    
+    .category-selector {
+      display: flex;
+      gap: 12px;
+      padding: 16px;
+      background: rgba(139, 0, 0, 0.3);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 69, 0, 0.5);
+    }
+    
+    .category-tab {
+      flex: 1;
+      text-align: center;
+      padding: 12px;
+      font-size: 28px;
+      color: #fff;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+    }
+    
+    .category-tab.active {
+      background: rgba(220, 20, 60, 0.6);
+      border-color: rgba(255, 69, 0, 0.8);
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+    }
+    
+    .product-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding: 0 20px 20px;
+    }
+    
+    .product-card {
+      position: relative;
+      height: 320px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .product-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .product-badge {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      background: rgba(26, 43, 60, 0.9);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 24px;
+    }
+    
+    .product-community-btn {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      background: #ff8c00;
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    
+    .preview-note {
+      text-align: center;
+      padding: 20px;
+      color: #999;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 顶部区域：角色插画 + 发货须知 -->
+    <div class="top-section">
+      <!-- 左侧角色插画 -->
+      <div class="character-area">
+        <img class="character-image" src="/assets/images/home/character-main.png" alt="角色插画" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div style="display: none; text-align: center; color: #999; font-size: 14px;">角色插画<br>(请上传 character-main.png)</div>
+        <div class="character-text">章鱼一番</div>
+      </div>
+      
+      <!-- 右侧发货须知 -->
+      <div class="notice-area">
+        <div class="notice-icons">
+          <div class="icon-btn"></div>
+          <div class="icon-btn"></div>
+          <div class="icon-btn"></div>
+        </div>
+        <div class="notice-title">发货须知</div>
+        <div class="notice-content">
+          <div class="notice-item">1. 购买赏品后,赏品将存入赏袋,处于待发货状态</div>
+          <div class="notice-item">2. 申请发货后赏品将于7-15个工作日发出请耐心等待</div>
+          <div class="notice-item">3. 发货单件运费10元 (5件及以上包邮)其他问题请联系客服</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中间功能块区域 -->
+    <div class="function-section">
+      <div class="function-row">
+        <!-- 福利中心 -->
+        <div class="function-block">
+          <div class="function-label">福利中心</div>
+          <img class="function-icon" src="/assets/images/home/icon-treasure.png" alt="福利中心" onerror="this.style.display='none';">
+        </div>
+        
+        <!-- 排行榜 -->
+        <div class="function-block">
+          <div class="function-label">排行榜</div>
+          <img class="function-icon" src="/assets/images/home/icon-trophy.png" alt="排行榜" onerror="this.style.display='none';">
+        </div>
+      </div>
+      
+      <!-- 分类选择器 -->
+      <div class="category-selector">
+        <div class="category-tab active">一番赏</div>
+        <div class="category-tab">对对碰</div>
+        <div class="category-tab">打拳机</div>
+        <div class="category-tab">自建房</div>
+      </div>
+    </div>
+
+    <!-- 产品展示区域 -->
+    <div class="product-section">
+      <div class="product-card">
+        <img class="product-image" src="/assets/images/home/product-dragonball.jpg" alt="产品1" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27320%27 height=%27320%27%3E%3Crect fill=%27%23333%27 width=%27320%27 height=%27320%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 fill=%27%23999%27 text-anchor=%27middle%27 dy=%27.3em%27%3E产品图片1%3C/text%3E%3C/svg%3E';">
+        <div class="product-badge">一番赏</div>
+      </div>
+      <div class="product-card">
+        <img class="product-image" src="/assets/images/home/product-mecha.jpg" alt="产品2" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27320%27 height=%27320%27%3E%3Crect fill=%27%23333%27 width=%27320%27 height=%27320%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 fill=%27%23999%27 text-anchor=%27middle%27 dy=%27.3em%27%3E产品图片2%3C/text%3E%3C/svg%3E';">
+        <div class="product-community-btn">进社区领福利</div>
+      </div>
+    </div>
+    
+    <div class="preview-note">
+      这是首页预览效果，上传图片后会自动刷新显示最新效果
+    </div>
+  </div>
+  
+  <script>
+    // 自动刷新机制：监听来自父窗口的消息
+    window.addEventListener('message', (e) => {
+      if (e.data === 'refresh') {
+        location.reload()
+      }
+    })
+    
+    // 定期检查图片更新（每5秒）
+    setInterval(() => {
+      document.querySelectorAll('img').forEach(img => {
+        if (img.src && !img.src.startsWith('data:')) {
+          const newSrc = img.src.split('?')[0] + '?t=' + Date.now()
+          img.onerror = null // 清除之前的错误处理
+          img.src = newSrc
+        }
+      })
+    }, 5000)
+  </script>
+</body>
+</html>
+

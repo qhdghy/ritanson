@@ -13,7 +13,8 @@
     "install:all": "npm install && cd miniprogram && npm install && cd ../backend && npm install",
     "test": "cd backend && npm test",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "docs:extract": "node scripts/extract-docx.js \"docs/页面及功能介绍.docx\" docs/generated miniprogram/assets/images/pages"
   },
   "repository": {
     "type": "git",
@@ -34,7 +35,9 @@
   },
   "devDependencies": {
     "eslint": "^8.50.0",
-    "prettier": "^3.0.0"
+    "prettier": "^3.0.0",
+    "mammoth": "^1.6.0",
+    "turndown": "^7.2.0"
   }
 }
 

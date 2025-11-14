@@ -11,7 +11,7 @@
 - ✅ **一番赏**: 固定数量奖池，抽完即止
 - ✅ **无限赏**: 概率奖池，无限抽取
 - ✅ **许愿赏屋**: 官方福利屋，不同档位奖励
-- ✅ **虚拟币系统**: 妖气币充值（1元=10币）
+- ✅ **虚拟币系统**: 妖气币充值（1元=1币）
 - ✅ **背包系统**: 奖品管理、批量分解、兑换申请
 - ✅ **人工发放**: 审核后发放至游戏账号
 - ✅ **风控系统**: 黑名单、频控、每日限制
@@ -25,9 +25,10 @@
 - TDesign 组件库
 
 ### 后端
-- Node.js (NestJS) 或 Java (Spring Boot)
+- **Java (Spring Boot)** ✅
 - MySQL 8.0+
 - Redis
+- Maven 或 Gradle
 
 ### 部署
 - 微信云托管
@@ -60,9 +61,15 @@ ritanson/
 
 ### 环境要求
 
-- Node.js >= 16.0
+**后端开发**
+- **Java >= 17**
+- **Maven >= 3.6** 或 **Gradle >= 7.0**
 - MySQL >= 8.0
 - Redis >= 6.0
+
+**小程序开发**
+- Node.js >= 16.0
+- npm >= 8.0
 - 微信开发者工具
 
 ### 安装步骤
@@ -80,29 +87,45 @@ mysql -u root -p < scripts/init-db.sql
 
 3. **配置环境变量**
 ```bash
-cp .env.example .env
+# Spring Boot 配置文件（推荐）
+cp backend/application.yml.example backend/src/main/resources/application.yml
+# 编辑 application.yml，填入实际配置
+
+# 或使用环境变量（可选，用于覆盖配置）
+cp env.example .env
 # 编辑 .env 文件，填入相应配置
 ```
 
 4. **安装依赖**
 ```bash
-# 小程序端
-cd miniprogram
-npm install
-
-# 后端服务
+# 后端服务（Spring Boot - Maven）
 cd backend
+mvn clean install
+
+# 小程序端（Node.js）
+cd miniprogram
 npm install
 ```
 
 5. **启动开发服务器**
 ```bash
-# 后端
+# 后端（Spring Boot）
 cd backend
-npm run start:dev
+mvn spring-boot:run
+# 默认端口: 8080
+# 健康检查: http://localhost:8080/api/actuator/health
 
 # 小程序
 # 使用微信开发者工具打开 miniprogram 目录
+```
+
+**环境检查**
+```bash
+# Linux/macOS
+bash scripts/check-env.sh
+
+# Windows
+scripts\check-env.bat
 ```
 
 ## 文档说明
@@ -118,11 +141,20 @@ npm run start:dev
 - [API接口文档.md](docs/API接口文档.md) - 完整接口文档
 - [用户协议.md](docs/用户协议.md) - 用户协议范本
 - [隐私政策.md](docs/隐私政策.md) - 隐私政策范本
+- [页面及功能补充介绍](docs/页面及功能补充介绍.md) - 从 docx 自动生成的页面说明与图片资源索引
+ - [管理端操作手册](backend/docs/管理端操作手册.md) - 管理端使用说明与操作指引
+ - [错误码对照表](backend/docs/错误码对照表.md) - 标准化错误码与处理建议
+
+### 环境准备文档
+
+- [环境准备指南.md](docs/环境准备指南.md) - 详细环境搭建指南（包含 Spring Boot 配置）
+- [环境准备清单.md](docs/环境准备清单.md) - 环境准备检查清单
+- [项目进度总结.md](docs/项目进度总结.md) - 项目当前进度和下一步计划
 
 ## 主要特性
 
 ### 虚拟币系统
-- 妖气币充值，1元人民币 = 10妖气币
+- 妖气币充值，1元人民币 = 1妖气币
 - 支持单抽、5连、10连、ALL IN
 - 虚拟币不可兑换回人民币
 
